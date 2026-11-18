@@ -1,0 +1,89 @@
+/* 올림픽공원 공연일 예보 — 모바일 우선. 색 토큰은 :root, 어두운 모드는 아래에서 다시 정의 */
+:root {
+  --bg: #f9f9f7;
+  --surface: #ffffff;
+  --text: #0b0b0b;
+  --text-2: #4a4945;
+  --line: #dddcd7;
+  --link: #1c5cab;
+  --focus: #1c5cab;
+  --notice-bg: #fff4d6;
+  --notice-text: #5a3e00;
+  /* 등급 배지: 글자와 함께 쓰며, 모두 글자 대비 4.5:1 이상 */
+  --vhigh-bg: #b3261e; --vhigh-text: #ffffff;
+  --high-bg: #fde3c3;  --high-text: #6b3300; --high-line: #e8a35c;
+  --low-bg: #e3eefb;   --low-text: #154a87;  --low-line: #9ec5f4;
+  --none-bg: #efeeea;  --none-text: #3d3c38; --none-line: #cfcdc6;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0d0d0d; --surface: #1a1a19; --text: #f0efec; --text-2: #c3c2b7; --line: #383835;
+    --link: #86b6ef; --focus: #86b6ef; --notice-bg: #3a2e0a; --notice-text: #ffe2a0;
+    --vhigh-bg: #e66767; --vhigh-text: #1a0000;
+    --high-bg: #4a2a0a;  --high-text: #ffd4a3; --high-line: #a8642a;
+    --low-bg: #10294a;   --low-text: #b7d3f6; --low-line: #2a5d9e;
+    --none-bg: #2a2a28;  --none-text: #d6d5cf; --none-line: #4a4a46;
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", system-ui, sans-serif;
+  font-size: 1.0625rem; line-height: 1.6; word-break: keep-all; overflow-wrap: anywhere;
+}
+a { color: var(--link); }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
+.skip { position: absolute; left: -999px; top: 0; background: var(--surface); padding: .5rem 1rem; }
+.skip:focus { left: 1rem; z-index: 10; }
+header.site, main, footer.site { max-width: 44rem; margin: 0 auto; padding: 0 1rem; }
+header.site { padding-top: 1rem; }
+.site-title { margin: 0; font-weight: 700; font-size: 1.125rem; }
+.site-title a { color: var(--text); text-decoration: none; }
+nav { display: flex; flex-wrap: wrap; gap: .25rem 1rem; margin: .5rem 0; }
+nav a { padding: .25rem 0; min-height: 44px; display: inline-flex; align-items: center; }
+nav a[aria-current="page"] { font-weight: 700; color: var(--text); text-decoration-thickness: 2px; }
+.updated { margin: 0; color: var(--text-2); font-size: .9375rem; }
+.notice { background: var(--notice-bg); color: var(--notice-text); padding: .75rem 1rem; border-radius: 8px; margin: .75rem 0; }
+h1 { font-size: 1.5rem; line-height: 1.3; margin: 1.25rem 0 .5rem; }
+h2 { font-size: 1.1875rem; line-height: 1.35; margin: 1.5rem 0 .5rem; }
+.lead { margin: .25rem 0; }
+.muted { color: var(--text-2); font-size: .9375rem; }
+.help { color: var(--text-2); margin: .25rem 0 .5rem; font-size: .9375rem; }
+.legend { margin: .75rem 0 1rem; }
+.legend ul { list-style: none; padding: 0; margin: .5rem 0 0; }
+.legend li { margin: .5rem 0; color: var(--text-2); font-size: .9375rem; }
+summary { cursor: pointer; min-height: 44px; display: list-item; padding: .5rem 0; }
+.days { display: grid; gap: .75rem; margin-bottom: 2rem; }
+.day { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: .75rem 1rem; }
+.day h2 { margin: .25rem 0; font-size: 1.125rem; display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+.day.is-today { border: 2px solid var(--focus); }
+.day-none { padding: .25rem 1rem; }
+.day-none summary { font-weight: 600; }
+.today-tag { font-size: .8125rem; font-weight: 700; border: 1px solid currentColor; border-radius: 999px; padding: 0 .5rem; }
+.badge { display: inline-block; font-size: .875rem; font-weight: 700; line-height: 1.4; padding: .125rem .625rem; border-radius: 999px; border: 1px solid transparent; }
+.g-vhigh { background: var(--vhigh-bg); color: var(--vhigh-text); }
+.g-high { background: var(--high-bg); color: var(--high-text); border-color: var(--high-line); }
+.g-low { background: var(--low-bg); color: var(--low-text); border-color: var(--low-line); }
+.g-none { background: var(--none-bg); color: var(--none-text); border-color: var(--none-line); }
+.windows { margin: .5rem 0; display: grid; gap: .25rem; }
+.windows div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1rem; border-bottom: 1px dashed var(--line); padding: .25rem 0; }
+.windows dt { color: var(--text-2); }
+.windows dd { margin: 0; font-weight: 700; font-size: 1.125rem; font-variant-numeric: tabular-nums; }
+.perfs { list-style: none; padding: 0; margin: .5rem 0; }
+.perfs li { padding: .375rem 0; border-top: 1px solid var(--line); }
+.perfs li:first-child { border-top: 0; }
+.perf-name { display: block; font-weight: 600; }
+.perf-meta { display: block; color: var(--text-2); font-size: .9375rem; font-variant-numeric: tabular-nums; }
+.why { margin-top: .25rem; }
+.why p { margin: .25rem 0; }
+.table-wrap { overflow-x: auto; margin: .5rem 0 1rem; }
+table { border-collapse: collapse; width: 100%; min-width: 36rem; font-size: .9375rem; background: var(--surface); }
+caption { text-align: left; font-weight: 700; padding: .5rem 0; }
+th, td { border-bottom: 1px solid var(--line); padding: .5rem; text-align: left; vertical-align: top; }
+td { font-variant-numeric: tabular-nums; white-space: nowrap; }
+footer.site { border-top: 1px solid var(--line); margin-top: 2rem; padding-top: 1rem; padding-bottom: 2rem; color: var(--text-2); font-size: .875rem; }
+@media (min-width: 48rem) {
+  body { font-size: 1.0625rem; }
+  h1 { font-size: 1.75rem; }
+}
