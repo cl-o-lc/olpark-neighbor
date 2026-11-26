@@ -16,6 +16,7 @@ BASE = "https://www.kopis.or.kr/openApi/restful"
 WDN = ["월요일", "화요일", "수요일", "목요일", "금요일", "토요일", "일요일"]
 FACILITY_QUERY = "올림픽"          # 공연시설명 검색어. 결과는 fcltynm 이 '올림픽공원'으로 시작하는 것만 씀
 OLPARK_PREFIX = "올림픽공원"
+USER_AGENT = "olpark-neighbor/1.0"
 
 
 class KopisError(RuntimeError):
@@ -31,10 +32,12 @@ def _redact(text, key):
 
 def _get(path, params, key, retries=4, pause=1.0):
     url = f"{BASE}/{path}?" + urllib.parse.urlencode({"service": key, **params})
+    # KOPIS 는 파이썬 기본 User-Agent(Python-urllib/…)를 'Request Blocked'(HTTP 400)로 막음(2026-11-26 확인). 서비스 이름으로 보냄.
+    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
     last = None
     for attempt in range(retries):
         try:
-            with urllib.request.urlopen(url, timeout=60) as r:
+            with urllib.request.urlopen(req, timeout=60) as r:
                 body = r.read()
             time.sleep(pause)
             return body

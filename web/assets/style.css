@@ -1,4 +1,4 @@
-/* 올림픽공원 공연일 예보 — 모바일 우선. 색 토큰은 :root, 어두운 모드는 아래에서 다시 정의 */
+/* 올팍 이웃예보 — 모바일 우선. 색 토큰은 :root, 어두운 모드는 아래에서 다시 정의 */
 :root {
   --bg: #f9f9f7;
   --surface: #ffffff;
@@ -40,6 +40,9 @@ header.site, main, footer.site { max-width: 44rem; margin: 0 auto; padding: 0 1r
 header.site { padding-top: 1rem; }
 .site-title { margin: 0; font-weight: 700; font-size: 1.125rem; }
 .site-title a { color: var(--text); text-decoration: none; }
+.site-sub { display: block; font-weight: 400; font-size: .875rem; color: var(--text-2); }
+.subtitle { margin: -.25rem 0 .5rem; font-size: 1.0625rem; color: var(--text-2); }
+footer.site .disclaimer { color: var(--text); }
 nav { display: flex; flex-wrap: wrap; gap: .25rem 1rem; margin: .5rem 0; }
 nav a { padding: .25rem 0; min-height: 44px; display: inline-flex; align-items: center; }
 nav a[aria-current="page"] { font-weight: 700; color: var(--text); text-decoration-thickness: 2px; }

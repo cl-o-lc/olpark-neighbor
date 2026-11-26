@@ -14,7 +14,9 @@ import re
 from .config import DISPLAY_MIN_EXIT_HIT, GRADE_LABELS, PATHS, ROOT, window_clock
 
 WEB = os.path.join(ROOT, "web")
-TITLE = "올림픽공원 공연일 예보"
+TITLE = "올팍 이웃예보"
+SUBTITLE = "올림픽공원 공연일, 우리 동네 차량 예보"
+DISCLAIMER = "한국체육산업개발(주) 2026 공공데이터 활용 경진대회 출품작(개인)이며, 기관의 공식 서비스가 아님"
 STALE_DAYS = 3
 WD = "월화수목금토일"
 GRADE_CLASS = {"매우 높음": "g-vhigh", "높음": "g-high", "보통": "g-low", "영향 작음": "g-low",
@@ -72,13 +74,13 @@ def _page(title, body, updated_iso, status, active):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{E(title)}</title>
-<meta name="description" content="올림픽공원 공연으로 주변에 차가 몰리는 시간을 미리 알려 드리는 예보">
+<meta name="description" content="{SUBTITLE}. 올림픽공원 공연으로 주변에 차가 몰리는 시간을 미리 알려 드려요.">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body data-updated="{E(updated_iso or '')}" data-stale-days="{STALE_DAYS}">
 <a class="skip" href="#main">본문으로 건너뛰기</a>
 <header class="site">
-  <p class="site-title"><a href="index.html">{TITLE}</a></p>
+  <p class="site-title"><a href="index.html">{TITLE}</a> <span class="site-sub">{SUBTITLE}</span></p>
   <nav aria-label="주 메뉴">{nav}</nav>
   <p class="updated">마지막 갱신 <time datetime="{E(updated_iso or '')}">{E(_kdatetime(updated_iso))}</time></p>
   <p class="notice" id="stale" role="status" hidden>{stale_note}</p>
@@ -88,6 +90,7 @@ def _page(title, body, updated_iso, status, active):
 {body}
 </main>
 <footer class="site">
+  <p class="disclaimer"><strong>{DISCLAIMER}</strong></p>
   <p>예보는 2025년 기록으로 만든 참고 정보예요. 실제 교통 상황과 다를 수 있어요.</p>
   <p>데이터 출처: 한국체육산업개발(주) 올림픽공원 개방 데이터(공공데이터포털·문화공공데이터광장),
   (재)예술경영지원센터 공연예술통합전산망(<a href="https://www.kopis.or.kr">www.kopis.or.kr</a>)</p>
@@ -144,6 +147,7 @@ def _index(fc):
     legend = "".join(f'<li>{_badge(g)} {E(GRADE_HELP[g])}</li>' for g in ("매우 높음", "높음", "영향 작음", "해당 없음"))
     lst = "\n".join(_day(e) for e in days) or '<p>예보할 공연이 없어요.</p>'
     return f"""<h1>{TITLE}</h1>
+<p class="subtitle">{SUBTITLE}</p>
 <p class="lead">올림픽공원(KSPO DOME, 올림픽홀 등) 공연 때문에 주변에 차가 몰리는 시간을 미리 알려 드려요.
 시간은 1시간 단위예요.</p>
 <p class="muted">예보 기간: {E(period[0])} ~ {E(period[1])}</p>
@@ -186,10 +190,11 @@ def _about(rules, bt):
 그리고 그날이 평소보다 얼마나 붐빌지(등급)를 알려 드려요.</p>
 
 <h2>사용한 데이터</h2>
+<p>한국체육산업개발(주)이 공개한 올림픽공원 데이터와 공연예술통합전산망(KOPIS)의 공연 일정을 썼어요.</p>
 <ul>
   <li>한국체육산업개발(주) 「올림픽공원 차량입출차, 공연, 날씨정보 등 연계 데이터」(2025년, 시간대별 주차대수)
     — <a href="https://www.data.go.kr/data/15164822/openapi.do">공공데이터포털</a></li>
-  <li>한국체육산업개발(주) 「올림픽공원 입출차정보(전체구역)」(2025년, 10분 단위 검증용)
+  <li>한국체육산업개발(주) 「올림픽공원 입출차정보(전체구역)」(2025년 일부 기간, 10분 단위 검증용)
     — <a href="https://www.data.go.kr/data/15159093/openapi.do">공공데이터포털</a></li>
   <li>(재)예술경영지원센터 공연예술통합전산망(KOPIS) 공연목록·공연상세 — 공연장, 공연 기간, 요일별 시작 시각
     (<a href="https://www.kopis.or.kr">www.kopis.or.kr</a>)</li>
@@ -225,7 +230,7 @@ def _about(rules, bt):
 <ul>
   <li>시간은 1시간 단위예요. 분 단위로 정확하지 않아요.</li>
   <li>주말·공휴일 중 공연이 없는 날이 2025년에 {base_n.get('휴무일', 0)}일뿐이라, 주말·공휴일의 '평소' 기준이 흔들릴 수 있어요.</li>
-  <li>KSPO DOME 공연이 없는 날은 차가 몰리는 시각이 일정하지 않아 시간을 표시하지 않아요.</li>
+  <li>KSPO DOME 공연이 없는 날은 2025년에도 차가 몰리는 시각이 일정하지 않아 시각 예측이 어려워요. 그래서 이런 날은 시간을 표시하지 않아요.</li>
   <li>KOPIS에 등록되지 않았거나 바뀐 공연 일정은 반영되지 않아요.</li>
   <li>실시간 교통·주차 정보가 아니에요.</li>
 </ul>"""

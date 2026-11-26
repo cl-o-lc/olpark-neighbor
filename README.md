@@ -1,7 +1,8 @@
-# 올림픽공원 공연일 차량 유입·퇴장 예보
+# 올팍 이웃예보
 
-올림픽공원 인근 주민에게 공연일의 차량 유입·퇴장 집중 시간과 혼잡 등급을 알려 주는 예보 서비스의 엔진입니다.
-(2026 공공데이터 활용 경진대회 출품용)
+**올림픽공원 공연일, 우리 동네 차량 예보.** 올림픽공원 인근 주민에게 공연일의 차량 유입·퇴장 집중 시간과 혼잡 등급을 알려 주는 정적 웹 서비스와 그 엔진입니다.
+
+한국체육산업개발(주) 2026 공공데이터 활용 경진대회 출품작(개인)이며, 기관의 공식 서비스가 아닙니다.
 
 ## 준비
 
@@ -27,7 +28,7 @@ Windows 콘솔에서 한글이 깨지면 `PYTHONIOENCODING=utf-8` 을 붙입니�
 | `data/interim/linked_hourly_2025.csv` | ② 연계 데이터 시간대별 주차대수·휴일 (`build_linked.py`) |
 | `data/agg/event_days_2025.csv` | 2025 공연-일: 공연장, 시작 시각 (`build_event_days.py`) |
 | `data/agg/kopis_olpark_2025.csv` | KOPIS 2025 올림픽공원 공연 (예보 대상 공연장·장르 판단에 사용) |
-| `data/agg/kopis_olpark_upcoming.csv` | KOPIS 다가오는 공연 2026-12 ~ 2027-03 (`build_kopis.py`) |
+| `data/agg/kopis_olpark_upcoming.csv` | KOPIS 다가오는 공연: 매일 갱신 때 오늘부터 60일 치로 다시 씀(`python -m engine.update`) |
 | `config/holidays_upcoming.json` | 예보 기간 공휴일 (고정 공휴일만, 설 연휴는 확정 후 추가) |
 
 ### 엔진 구조 (`engine/`)
@@ -80,6 +81,21 @@ Start-Process pythonw -ArgumentList run_parking.py -WorkingDirectory C:\Users\cl
 
 `pythonw` 를 못 찾으면 전체 경로를 씁니다: `C:\Users\clo\AppData\Local\Programs\Python\Python314\pythonw.exe`.
 PC 를 다시 켠 뒤에는 위 명령을 다시 실행합니다(받은 페이지 다음부터 이어 받음).
+
+**다른 방법: Windows 작업 스케줄러** — 로그인할 때마다 창 없이 자동으로 시작하게 하려면 한 번 등록합니다.
+재부팅이나 업데이트 재시작 뒤에도 다시 손대지 않고 이어 받습니다. 이미 돌고 있으면 잠금 파일 때문에 두 번째 실행기는 바로 끝나므로 중복되지 않습니다.
+다 받은 뒤에는 등록을 지웁니다.
+
+```powershell
+# 등록 (로그인할 때 시작)
+schtasks /Create /TN olpark-parking /SC ONLOGON /RL LIMITED /TR "C:\Users\clo\AppData\Local\Programs\Python\Python314\pythonw.exe C:\Users\clo\olpark-event-forecast\run_parking.py"
+# 지금 바로 한 번 실행 / 상태 보기 / 등록 지우기
+schtasks /Run /TN olpark-parking
+schtasks /Query /TN olpark-parking
+schtasks /Delete /TN olpark-parking /F
+```
+
+`run_parking.py` 는 파일 위치를 기준으로 경로를 잡으므로 작업 스케줄러에서 시작 위치를 따로 지정하지 않아도 됩니다.
 
 **진행 확인**
 
