@@ -138,7 +138,7 @@ Get-CimInstance Win32_Process -Filter "Name='pythonw.exe' OR Name='python.exe'" 
 - 화면: `web/` (정적 파일). `web/index.html`(예보), `web/about.html`(이 예보는 어떻게 만들었나요)은 `engine/web.py` 가 만듭니다.
   자바스크립트(`web/assets/app.js`)는 지난 날짜 숨기기, '오늘' 표시, 갱신 지연 안내만 합니다.
 - 데이터: `web/data/forecast.json`(예보), `web/data/status.json`(마지막 성공·시도 시각, 성공 여부), `web/data/about.json`(적중률 등).
-- 매일 갱신: `.github/workflows/forecast.yml` 이 한국 시간 매일 05:17 에 `python -m engine.update` 를 실행합니다.
+- 매일 갱신: `.github/workflows/forecast.yml` 이 한국 시간 매일 00:17 에 `python -m engine.update` 를 실행합니다(GitHub 사정으로 몇 시간 늦게 돌 수 있음).
   KOPIS 오늘부터 60일 → `rules_v0.json` 으로 예보 → `web/` 생성 → 바뀐 파일 커밋 → Pages 배포.
   KOPIS 가 실패하면 기존 예보를 그대로 두고 `status.json` 에 실패만 기록합니다. 화면은 마지막 성공 시각을 보여 주고,
   3일 넘게 지나면 안내 문구를 띄웁니다.
