@@ -92,8 +92,8 @@ def _page(title, body, updated_iso, status, active):
 <footer class="site">
   <p class="disclaimer"><strong>{DISCLAIMER}</strong></p>
   <p>예보는 2025년 기록으로 만든 참고 정보예요. 실제 교통 상황과 다를 수 있어요.</p>
-  <p>데이터 출처: 한국체육산업개발(주) 올림픽공원 개방 데이터(공공데이터포털·문화공공데이터광장),
-  (재)예술경영지원센터 공연예술통합전산망(<a href="https://www.kopis.or.kr">www.kopis.or.kr</a>)</p>
+  <p>데이터 출처: 한국체육산업개발(주) 개방 데이터(문화 공공데이터광장)</p>
+  <p>출처: (재)예술경영지원센터 공연예술통합전산망(<a href="https://www.kopis.or.kr">www.kopis.or.kr</a>)</p>
 </footer>
 <script src="assets/app.js" defer></script>
 </body>
@@ -190,7 +190,7 @@ def _about(rules, bt):
 그리고 그날이 평소보다 얼마나 붐빌지(등급)를 알려 드려요.</p>
 
 <h2>사용한 데이터</h2>
-<p>한국체육산업개발(주)이 공개한 올림픽공원 데이터와 공연예술통합전산망(KOPIS)의 공연 일정을 썼어요.</p>
+<p>한국체육산업개발(주) 개방 데이터(문화 공공데이터광장)와 공연예술통합전산망(KOPIS), 예술경영지원센터의 공연 일정을 썼어요.</p>
 <ul>
   <li>한국체육산업개발(주) 「올림픽공원 차량입출차, 공연, 날씨정보 등 연계 데이터」(2025년, 시간대별 주차대수)
     — <a href="https://www.data.go.kr/data/15164822/openapi.do">공공데이터포털</a></li>
