@@ -136,7 +136,14 @@ Get-CimInstance Win32_Process -Filter "Name='pythonw.exe' OR Name='python.exe'" 
 ## 웹 (GitHub Pages) 과 매일 예보 갱신
 
 - 화면: `web/` (정적 파일). `web/index.html`(예보), `web/about.html`(이 예보는 어떻게 만들었나요)은 `engine/web.py` 가 만듭니다.
-  자바스크립트(`web/assets/app.js`)는 지난 날짜 숨기기, '오늘' 표시, 갱신 지연 안내만 합니다.
+  첫 화면은 '오늘 예보'(오늘이 예보일이 아니면 다음 예보일), 한눈에 보는 달력, 주 단위 날짜별 목록 순서입니다.
+  시간 띠는 모든 날짜가 같은 가로축(기본 12시~다음 날 02시)을 쓰고, 위치는 `engine/web.py` 가 계산합니다.
+  자바스크립트(`web/assets/app.js`)는 '오늘' 표시, '지금' 선, 지난 날 흐리게 하기(달력)·숨기기(목록),
+  날짜가 바뀐 뒤 '오늘 예보' 다시 채우기, 갱신 지연 안내만 합니다. 꺼져 있어도 모든 날짜의 예보가 보입니다.
+  외부 리소스는 Pretendard 웹폰트 CSS 하나뿐입니다(프레임워크·빌드 도구 없음).
+- 아이콘과 공유 이미지: `web/assets/favicon.svg`, `apple-touch-icon.png`(180px), `og.png`(800×400).
+  `og.png` 는 `tools/og/og.html` 을 헤드리스 브라우저의 800×400 창에서 한 번 캡처한 것입니다(매일 만들지 않음).
+  바꾸면 `engine/web.py` 의 `og.png?v=1` 숫자를 올립니다.
 - 데이터: `web/data/forecast.json`(예보), `web/data/status.json`(마지막 성공·시도 시각, 성공 여부), `web/data/about.json`(적중률 등).
 - 매일 갱신: `.github/workflows/forecast.yml` 이 한국 시간 매일 00:17 에 `python -m engine.update` 를 실행합니다(GitHub 사정으로 몇 시간 늦게 돌 수 있음).
   KOPIS 오늘부터 60일 → `rules_v0.json` 으로 예보 → `web/` 생성 → 바뀐 파일 커밋 → Pages 배포.
@@ -148,6 +155,7 @@ Get-CimInstance Win32_Process -Filter "Name='pythonw.exe' OR Name='python.exe'" 
 ```powershell
 python -m engine.update             # KOPIS 조회(.env 의 KEY_KOPIS) → 예보 → web/ 생성
 python -m engine.update --no-fetch  # KOPIS 호출 없이 기존 표로 예보·웹만 다시 만듦
+python -c "from engine.web import build_site; build_site()"   # web/data/forecast.json 그대로 화면만 다시 만듦
 start web\index.html
 ```
 

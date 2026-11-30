@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>올팍 이웃예보 공유 이미지 (800×400)</title>
+<!-- web/assets/og.png 의 원본. 헤드리스 브라우저로 800×400 창에서 한 번 캡처해 커밋합니다(매일 만들지 않음). README 참고. -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+* { box-sizing: border-box; }
+html, body { margin: 0; width: 800px; height: 400px; overflow: hidden; }
+body { background: #f5f6f8; color: #18202b; font-family: "Pretendard Variable", Pretendard, "Malgun Gothic", sans-serif; padding: 44px 56px; border-top: 10px solid #18202b; }
+h1 { margin: 0; font-size: 68px; font-weight: 800; letter-spacing: -.02em; line-height: 1.1; }
+p { margin: 10px 0 0; font-size: 28px; font-weight: 500; color: #4b5563; }
+.band { position: absolute; left: 56px; right: 56px; top: 232px; }
+.top { position: relative; height: 30px; font-size: 20px; font-weight: 700; }
+.top span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
+.track { position: relative; height: 56px; background: #e3e7ec; border-radius: 6px; }
+.seg { position: absolute; top: 0; bottom: 0; background: #b3261e; color: #fff; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 700; }
+.mark { position: absolute; top: -6px; bottom: 0; width: 4px; margin-left: -2px; background: #18202b; }
+.tick { position: absolute; top: 0; bottom: 0; width: 2px; background: #f5f6f8; }
+.axis { position: relative; height: 28px; font-size: 18px; color: #4b5563; margin-top: 6px; font-variant-numeric: tabular-nums; }
+.axis span { position: absolute; transform: translateX(-50%); }
+</style>
+</head>
+<body>
+<h1>올팍 이웃예보</h1>
+<p>올림픽공원 공연일, 우리 동네 차량 예보</p>
+<div class="band">
+  <div class="top"><span style="left:42.86%">공연 18:00</span></div>
+  <div class="track">
+    <i class="tick" style="left:14.29%"></i><i class="tick" style="left:28.57%"></i><i class="tick" style="left:42.86%"></i><i class="tick" style="left:57.14%"></i><i class="tick" style="left:71.43%"></i><i class="tick" style="left:85.71%"></i>
+    <span class="seg" style="left:21.43%;width:21.43%">들어옴</span>
+    <span class="seg" style="left:57.14%;width:21.43%">나감</span>
+    <i class="mark" style="left:42.86%"></i>
+  </div>
+  <div class="axis"><span style="left:0">12</span><span style="left:14.29%">14</span><span style="left:28.57%">16</span><span style="left:42.86%">18</span><span style="left:57.14%">20</span><span style="left:71.43%">22</span><span style="left:85.71%">00</span><span style="left:100%">02</span></div>
+</div>
+</body>
+</html>
