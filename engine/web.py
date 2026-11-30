@@ -35,11 +35,11 @@ GRADE_HELP = {
     "매우 높음": "공연 때문에 주변 도로와 주차장이 매우 붐빌 수 있어요.",
     "높음": "공연 때문에 주변 도로와 주차장이 붐빌 수 있어요.",
     "영향 작음": "2025년 비슷한 날은 공연에 따른 차량 변화가 작았어요.",
-    "해당 없음": "2025년 기록에서 주차 영향이 확인되지 않은 공연(아동극·연극 등)만 있는 날이에요.",
+    "해당 없음": "주차 영향 기록이 없는 공연(아동극·연극 등)만 있는 날이에요.",
     "근거 없음": "2025년에 비슷한 날이 없어 예보하지 않았어요.",
 }
 NOTE_NONE_TODAY = "오늘은 주차 영향 기록이 없는 공연만 있어요."
-NO_TIME = "몰리는 시각이 일정하지 않아 시간은 표시하지 않아요"
+NO_TIME = "몰리는 시각이 일정하지 않아 시간은 표시하지 않아요."
 E = html.escape
 
 
@@ -170,21 +170,19 @@ def _times(e):
 
 
 def _conf_lines(e, groups):
-    """신뢰도 문장 [(비율, 문장)]. 나가는 차, 들어오는 차 순. 시각을 표시하는 날만."""
+    """신뢰도 문장 [(비율, 문장)]. 시간 줄과 같은 순서(들어오는 차, 나가는 차). 시각을 표시하는 날만."""
     g = groups.get(e.get("그룹"))
     if not g or "유입 집중 창" not in e:
         return []
     n = g["공연일 수"]
-    return [(g["퇴장 창 적중"] / n, f"2025년 비슷한 날 {n}일 중 {g['퇴장 창 적중']}일은 나가는 차가 이 시간에 가장 많았어요."),
-            (g["유입 창 적중"] / n, f"2025년 비슷한 날 {n}일 중 {g['유입 창 적중']}일은 들어오는 차가 이 시간에 가장 많았어요.")]
+    return [(g["유입 창 적중"] / n, f"2025년 비슷한 날 {n}일 중 {g['유입 창 적중']}일은 들어오는 차가 이 시간에 가장 많았어요."),
+            (g["퇴장 창 적중"] / n, f"2025년 비슷한 날 {n}일 중 {g['퇴장 창 적중']}일은 나가는 차가 이 시간에 가장 많았어요.")]
 
 
-def _conf(e, groups, only_first=False):
+def _conf(e, groups):
     lines = _conf_lines(e, groups)
     if not lines:
         return ""
-    if only_first:
-        lines = lines[:1]
     return '<ul class="conf">' + "".join(
         f'<li><span class="meter" aria-hidden="true"><i style="width:{_pct(r * 100)}%"></i></span><span>{E(t)}</span></li>'
         for r, t in lines) + "</ul>"
@@ -218,7 +216,8 @@ def _data_attrs(e, groups):
         a.update({"ref-start": ref["시작 시각"], "ref-venue": _short_venue(ref["공연장"])})
     lines = _conf_lines(e, groups)
     if lines:
-        a.update({"conf": lines[0][1], "conf-rate": _pct(lines[0][0] * 100)})
+        a.update({"conf": lines[0][1], "conf-rate": _pct(lines[0][0] * 100),
+                  "conf2": lines[1][1], "conf2-rate": _pct(lines[1][0] * 100)})
     return " ".join(f'data-{k}="{E(str(v))}"' for k, v in a.items())
 
 
@@ -226,7 +225,7 @@ def _day(e, axis, groups):
     date, grade = e["날짜"], e["등급"]
     perfs = e["공연 목록"]
     if grade in ("해당 없음", "근거 없음"):
-        what = "영향 기록 없는 공연만" if grade == "해당 없음" else "비슷한 날 기록 없음"
+        what = "주차 영향 기록이 없는 공연만" if grade == "해당 없음" else "비슷한 날 기록 없음"
         return (f'<details class="day day-none" id="d-{date}" {_data_attrs(e, groups)}><summary>'
                 f'<span class="day-date">{E(_kdate(date))}</span> <span class="today-tag" hidden>오늘</span>'
                 f'<span class="none-what">{what}</span>'
@@ -235,15 +234,14 @@ def _day(e, axis, groups):
     main = [p for p in perfs if p.get("등급 계산 포함")]
     rest = [p for p in perfs if not p.get("등급 계산 포함")]
     others = (f'<details class="others"><summary>그 밖의 공연 {len(rest)}개</summary>'
-              f'<p class="help">2025년 기록에서 주차 영향이 확인되지 않아 등급 계산에 넣지 않은 공연이에요.</p>'
+              f'<p class="help">주차 영향 기록이 없어 등급 계산에 넣지 않은 공연이에요.</p>'
               f'{_timetable(rest)}</details>') if rest else ""
-    why = [f'<p>{E(e.get("근거", ""))}</p>']
-    if e.get("기준 공연"):
-        why.append(f'<p>기준 공연: {E(e["기준 공연"])}</p>')
-    if e.get("비슷한 날 평소보다 늘어난 주차대수(중앙값)"):
-        why.append(f'<p>비슷한 날 평소보다 늘어난 주차대수(중앙값): <strong>{E(e["비슷한 날 평소보다 늘어난 주차대수(중앙값)"])}</strong></p>')
+    why = []
     if e.get("그룹"):
-        why.append(f'<p class="muted">비슷한 날 기준: {E(e["그룹"])}</p>')
+        why.append(f'<p>비슷한 날 기준: <strong>{E(e["그룹"])}</strong></p>')
+    if e.get("비슷한 날 평소보다 늘어난 주차대수(중앙값)"):
+        why.append(f'<p>비슷한 날에 평소보다 늘어난 주차 차량(중앙값): <strong>{E(e["비슷한 날 평소보다 늘어난 주차대수(중앙값)"])}</strong></p>')
+    why.append('<p class="muted">비슷한 날은 2025년 기록 가운데 KSPO DOME 공연이 있는지, 공연이 1개인지 2개 이상인지가 같은 날이에요.</p>')
     return (f'<article class="day day-card" id="d-{date}" {_data_attrs(e, groups)} aria-labelledby="h-{date}">'
             f'<h4 id="h-{date}"><span class="day-date">{E(_kdate(date))}</span> '
             f'<span class="today-tag" hidden>오늘</span> {_badge(grade)}</h4>'
@@ -267,7 +265,7 @@ def _days_list(days, axis, groups):
                 out.append("</section>")
             cur = ws
             we = ws + dt.timedelta(days=6)
-            out.append(f'<section class="week" aria-label="{_md(ws)}부터 {_md(we)}까지"><h3>{_md(ws)} ~ {_md(we)}</h3>')
+            out.append(f'<section class="week" aria-label="{_md(ws)}부터 {_md(we)}까지"><div class="week-head"><h3>{_md(ws)} ~ {_md(we)}</h3><a class="to-cal" href="#cal-h">달력으로</a></div>')
         out.append(_day(e, axis, groups))
     out.append("</section>")
     return "\n".join(out)
@@ -296,17 +294,17 @@ def _calendar(days, period):
                              f'<i class="mk" aria-hidden="true"></i></a>')
             else:
                 cells.append(f'<span class="cal-cell c-empty" data-cal="{iso}">{mo}<span class="n">{d.day}</span>'
-                             f'<span class="sr">일, 공연 없음</span></span>')
+                             f'<span class="sr">일 {WD[d.weekday()]}요일, 공연 없음</span></span>')
         d += dt.timedelta(days=1)
     legend = "".join(
-        f'<li><span class="lg {cls}" aria-hidden="true">{sample}<i class="mk"></i></span>'
+        f'<li><span class="lg {cls}" aria-hidden="true"><i class="mk"></i></span>'
         f'<span><strong>{name}</strong> {E(text)}</span></li>'
-        for cls, sample, name, text in (
-            ("c-vhigh", "5", "매우 높음", GRADE_HELP["매우 높음"]),
-            ("c-high", "5", "높음", GRADE_HELP["높음"]),
-            ("c-low", "5", "영향 작음", GRADE_HELP["영향 작음"]),
-            ("c-none", "5", "해당 없음", GRADE_HELP["해당 없음"]),
-            ("c-empty", "5", "공연 없음", "숫자만 있는 날은 등록된 공연이 없어요.")))
+        for cls, name, text in (
+            ("c-vhigh", "매우 높음", GRADE_HELP["매우 높음"]),
+            ("c-high", "높음", GRADE_HELP["높음"]),
+            ("c-low", "영향 작음", GRADE_HELP["영향 작음"]),
+            ("c-none", "해당 없음", GRADE_HELP["해당 없음"]),
+            ("c-empty", "공연 없음", "숫자만 있는 날은 등록된 공연이 없어요.")))
     return (f'<section class="calendar" aria-labelledby="cal-h">'
             f'<div class="sec-head"><h2 id="cal-h">한눈에 보는 달력</h2>'
             f'<p class="muted period">예보 기간 {_md(start)} ~ {_md(end)}</p></div>'
@@ -328,7 +326,7 @@ def _hero(days, gen_date, axis, groups):
         title = (f'<span class="hero-date">{_kdate_long(target["날짜"])}</span> '
                  f'<span class="hero-badge">{_badge(target["등급"])}</span>')
         band, times = _band(target, axis), _times(target)
-        ref, conf = _ref_line(target), _conf(target, groups, only_first=True)
+        ref, conf = _ref_line(target), _conf(target, groups)
         href = f'#d-{target["날짜"]}'
     return (f'<section class="hero" id="hero" aria-labelledby="hero-h" data-gen-date="{E(gen_date)}" '
             f'data-shown="{E(target["날짜"]) if target else ""}">'
@@ -373,6 +371,7 @@ def _page(title, body, updated_iso, status, active):
         f'<a href="{href}"{" aria-current=\"page\"" if key == active else ""}>{label}</a>'
         for key, href, label in (("index", "index.html", "예보"), ("about", "about.html", "이 예보는 어떻게 만들었나요")))
     brand_tag = "h1" if active == "index" else "p"
+    skip_list = '\n<a class="skip" href="#list-h">날짜별 예보로 건너뛰기</a>' if active == "index" else ""
     url = SITE_URL if active == "index" else SITE_URL + "about.html"
     desc = f"{SUBTITLE}. 올림픽공원 공연으로 주변에 차가 몰리는 시간을 미리 알려 드려요."
     return f"""<!doctype html>
@@ -382,6 +381,7 @@ def _page(title, body, updated_iso, status, active):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{E(title)}</title>
 <meta name="description" content="{desc}">
+<meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#f5f6f8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0f1318" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="website">
@@ -397,11 +397,13 @@ def _page(title, body, updated_iso, status, active):
 <link rel="canonical" href="{url}">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="{FONT_CSS}">
-<link rel="stylesheet" href="assets/style.css?v=2">
+<link rel="stylesheet" href="assets/style.css?v=4">
+<script>document.documentElement.className = "js";</script>
 </head>
 <body class="page-{active}" data-updated="{E(updated_iso or '')}" data-stale-days="{STALE_DAYS}">
-<a class="skip" href="#main">본문으로 건너뛰기</a>
+<a class="skip" href="#main">본문으로 건너뛰기</a>{skip_list}
 <header class="site">
   <div class="brand">
     <{brand_tag} class="site-title"><a href="index.html">{TITLE}</a></{brand_tag}>
@@ -421,7 +423,7 @@ def _page(title, body, updated_iso, status, active):
   <p>데이터 출처: 한국체육산업개발(주) 개방 데이터(문화 공공데이터광장)</p>
   <p>출처: (재)예술경영지원센터 공연예술통합전산망(<a href="https://www.kopis.or.kr">www.kopis.or.kr</a>)</p>
 </footer>
-<script src="assets/app.js?v=2" defer></script>
+<script src="assets/app.js?v=4" defer></script>
 </body>
 </html>
 """

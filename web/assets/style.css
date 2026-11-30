@@ -1,6 +1,7 @@
 /* 올팍 이웃예보. 모바일 우선. 색 토큰은 :root, 어두운 모드는 아래에서 다시 정의.
    구분은 선과 여백으로만 함(그림자·그라데이션·hover 애니메이션 없음). */
 :root {
+  color-scheme: light dark;
   --bg: #f5f6f8;
   --surface: #ffffff;
   --text: #18202b;
@@ -40,7 +41,7 @@ body {
 a { color: var(--link); }
 :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
 [hidden] { display: none !important; }
-.skip { position: absolute; left: -999px; top: 0; background: var(--surface); padding: .5rem 1rem; }
+.skip { position: absolute; left: -999px; top: 0; display: inline-flex; align-items: center; min-height: 44px; background: var(--surface); padding: .5rem 1rem; }
 .skip:focus { left: 1rem; z-index: 10; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 header.site, main, footer.site { max-width: 44rem; margin: 0 auto; padding: 0 1rem; }
@@ -78,9 +79,9 @@ summary { cursor: pointer; }
 .hero .times dd { font-size: 1.625rem; font-weight: 800; letter-spacing: -.01em; line-height: 1.2; }
 .hero-ref { margin: .5rem 0 0; font-size: .9375rem; font-weight: 600; font-variant-numeric: tabular-nums; }
 .hero-ref:empty, .hero-band:empty, .hero-times:empty, .hero-conf:empty { display: none; }
-.hero-note { margin: 0 0 .5rem; padding-bottom: .5rem; border-bottom: 1px solid var(--line); font-size: .875rem; color: var(--text-2); }
+.hero-note { margin: 0 0 .625rem; padding-bottom: .625rem; border-bottom: 1px solid var(--line); font-size: 1rem; font-weight: 700; line-height: 1.4; color: var(--text); }
 .hero-more { margin: .25rem 0 0; font-size: .875rem; }
-.hero-more a { display: inline-flex; align-items: center; min-height: 40px; }
+.hero-more a { display: inline-flex; align-items: center; min-height: 44px; }
 
 /* 시간 띠: 모든 날짜가 같은 가로축 */
 .band { margin: .5rem .5rem 0; }
@@ -88,26 +89,26 @@ summary { cursor: pointer; }
 .show-label { position: absolute; bottom: 0; transform: translateX(-50%); font-size: .75rem; font-weight: 600; line-height: 1.125rem; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .band-track { position: relative; height: 2.25rem; background: var(--track); border-radius: 4px; }
 .tick { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--surface); }
-.seg { position: absolute; top: 0; bottom: 0; display: flex; align-items: center; justify-content: center; overflow: hidden; border-radius: 4px; font-size: .75rem; font-weight: 700; white-space: nowrap; }
+.seg { position: absolute; top: 0; bottom: 0; display: flex; align-items: center; justify-content: center; overflow: hidden; border-radius: 4px; font-size: min(.75rem, 14px); font-weight: 700; white-space: nowrap; }
 .seg b { position: relative; z-index: 3; background: inherit; padding: 0 .1875rem; font-weight: inherit; }
 .b-vhigh .seg { background: var(--vhigh-bg); color: var(--vhigh-text); }
 .b-high .seg { background: var(--high-bg); color: var(--high-text); border: 2px solid var(--high-edge); }
 .b-low .seg, .b-none .seg { background: var(--low-bg); color: var(--low-text); border: 2px solid var(--low-text); }
 .mark-show { position: absolute; top: -.125rem; bottom: 0; width: 0; border-left: 2px solid var(--text); margin-left: -1px; }
-.band-axis { position: relative; height: 1.125rem; font-size: .6875rem; line-height: 1.125rem; color: var(--text-2); font-variant-numeric: tabular-nums; }
+.band-axis { position: relative; height: 1.125rem; font-size: .75rem; line-height: 1.125rem; color: var(--text-2); font-variant-numeric: tabular-nums; }
 .band-axis span { position: absolute; transform: translateX(-50%); }
 /* '지금' 선: app.js 가 오늘 띠에만 넣음 */
 .mark-now { position: absolute; top: -.25rem; bottom: -.25rem; width: 2px; margin-left: -1px; background: var(--text); outline: 1px solid var(--surface); z-index: 2; }
 .band-now { position: relative; height: 1.125rem; }
-.now-label { position: absolute; top: 0; transform: translateX(-50%); font-size: .6875rem; font-weight: 700; line-height: 1rem; padding: 0 .375rem; border-radius: 999px; background: var(--text); color: var(--surface); white-space: nowrap; font-variant-numeric: tabular-nums; }
-.no-time { margin: .5rem 0 .25rem; padding: .5rem .75rem; border-left: 3px solid var(--edge); background: var(--track); font-size: .9375rem; border-radius: 0 4px 4px 0; }
+.now-label { position: absolute; top: 0; transform: translateX(-50%); font-size: .75rem; font-weight: 700; line-height: 1rem; padding: 0 .375rem; border-radius: 999px; background: var(--text); color: var(--surface); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.no-time { margin: .5rem 0 .25rem; padding: .5rem .75rem; background: var(--track); font-size: .9375rem; border-radius: 4px; }
 
 /* 들어오는 차·나가는 차가 많은 시간 */
 .times { margin: .375rem 0 0; }
 .times div { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 1rem; padding: .25rem 0; border-top: 1px solid var(--line); }
 .times div:first-child { border-top: 0; }
 .times dt { color: var(--text-2); font-size: .875rem; }
-.times dd { margin: 0 0 0 auto; font-weight: 700; font-size: 1.125rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.times dd { margin: 0 0 0 auto; font-weight: 700; font-size: 1.125rem; font-variant-numeric: tabular-nums; }
 
 /* 신뢰도: 문장과 작은 막대 */
 .conf { list-style: none; padding: 0; margin: .5rem 0 0; }
@@ -122,28 +123,31 @@ summary { cursor: pointer; }
 .cal { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
 .cal-h { text-align: center; font-size: .75rem; color: var(--text-2); padding-bottom: .125rem; }
 .cal-cell { position: relative; min-height: 2.75rem; display: flex; flex-direction: column; align-items: center; justify-content: center; border: 2px solid transparent; border-radius: 8px; color: var(--text); text-decoration: none; font-size: .9375rem; line-height: 1.2; font-variant-numeric: tabular-nums; }
-.cal-cell .mo { position: absolute; top: 1px; left: 0; right: 0; text-align: center; font-size: .625rem; font-weight: 700; line-height: 1; }
+.cal-cell .mo { position: absolute; top: 1px; left: 0; right: 0; text-align: center; font-size: .75rem; font-weight: 700; line-height: 1; }
 .cal-cell .mk, .lg .mk { display: none; width: .375rem; height: .375rem; border-radius: 50%; margin-top: .125rem; }
 .c-vhigh { background: var(--vhigh-bg); color: var(--vhigh-text); font-weight: 800; }
 .c-high { background: var(--high-bg); color: var(--high-text); border-color: var(--high-edge); font-weight: 700; }
 .c-low .mk { display: block; background: var(--low-text); }
 .c-none .mk { display: block; border: 1.5px solid var(--edge); }
 .cal-cell.c-empty { color: var(--text-2); }
-.cal-cell.is-past { opacity: .4; pointer-events: none; }
-.cal-cell .mo + .n { margin-top: .5rem; }
+.cal-cell.is-past { background: none; border-color: transparent; color: var(--text-2); font-weight: 400; pointer-events: none; }
+.cal-cell.is-past .mk { display: none; }
+.cal-cell .mo + .n { margin-top: .625rem; }
 .cal-cell.is-today { outline: 2px solid var(--text); outline-offset: 1px; }
 .cal-cell.is-today .n { text-decoration: underline; text-underline-offset: 2px; font-weight: 800; }
 .legend { list-style: none; padding: 0; margin: .75rem 0 0; display: grid; gap: .375rem; }
 .legend li { display: grid; grid-template-columns: 1.75rem minmax(0, 1fr); gap: .5rem; align-items: start; font-size: .8125rem; color: var(--text-2); }
 .legend strong { color: var(--text); margin-right: .25rem; }
-.lg { width: 1.75rem; height: 1.75rem; display: flex; flex-direction: column; align-items: center; justify-content: center; border: 2px solid transparent; border-radius: 6px; font-size: .75rem; line-height: 1; font-variant-numeric: tabular-nums; }
-.lg.c-low, .lg.c-none, .lg.c-empty { color: var(--text-2); }
+.lg { width: 1.75rem; height: 1.75rem; display: flex; align-items: center; justify-content: center; border: 2px solid transparent; border-radius: 6px; }
+.lg .mk { margin-top: 0; }
 .lg.c-high { border-color: var(--high-edge); }
 
 /* 날짜별 목록: 주 단위 */
 .days { margin-top: 1.75rem; }
-.week { margin-top: .75rem; display: grid; gap: .5rem; }
-.week h3 { margin: .5rem 0 0; font-size: .875rem; font-weight: 700; color: var(--text-2); font-variant-numeric: tabular-nums; }
+.week { margin-top: .5rem; display: grid; grid-template-columns: minmax(0, 1fr); gap: .5rem; }
+.week-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 1rem; margin-bottom: -.25rem; }
+.week h3 { margin: 0; font-size: .875rem; font-weight: 700; color: var(--text-2); font-variant-numeric: tabular-nums; }
+.to-cal { display: inline-flex; align-items: center; min-height: 44px; font-size: .875rem; }
 .day { scroll-margin-top: .75rem; }
 .day-card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: .75rem 1rem .25rem; }
 .day-card h4 { margin: 0; font-size: 1.0625rem; display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .5rem; }
@@ -151,11 +155,11 @@ summary { cursor: pointer; }
 .day:target { outline: 2px solid var(--focus); outline-offset: 2px; }
 .today-tag { font-size: .75rem; font-weight: 700; border: 1px solid currentColor; border-radius: 999px; padding: 0 .5rem; }
 .timetable { list-style: none; padding: 0; margin: .5rem 0 0; border-top: 1px solid var(--line); }
-.timetable li { display: grid; grid-template-columns: 3rem auto minmax(0, 1fr); gap: .5rem; align-items: baseline; padding: .3125rem 0; font-size: .9375rem; }
+.timetable li { display: flex; flex-wrap: wrap; column-gap: .5rem; align-items: baseline; padding: .3125rem 0; font-size: .9375rem; }
 .timetable li + li { border-top: 1px solid var(--line); }
-.timetable time { font-weight: 700; font-variant-numeric: tabular-nums; }
-.timetable .venue { font-weight: 600; white-space: nowrap; }
-.timetable .name { color: var(--text-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.timetable time { flex: 0 0 3rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.timetable .venue { flex: 0 1 auto; min-width: 0; font-weight: 600; }
+.timetable .name { flex: 1 1 4.5rem; min-width: 0; color: var(--text-2); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
 .others, .why { border-top: 1px solid var(--line); font-size: .875rem; }
 .conf + .why { margin-top: .5rem; }
 .others summary, .why summary { min-height: 44px; display: flex; align-items: center; color: var(--text-2); }
@@ -169,7 +173,7 @@ summary { cursor: pointer; }
 .day-none.is-today { border: 2px solid var(--text); border-radius: 8px; }
 .day-none summary { min-height: 44px; display: flex; flex-wrap: wrap; align-items: center; gap: 0 .5rem; }
 .day-none .day-date { font-weight: 700; }
-.none-what { color: var(--text-2); }
+.none-what { color: var(--text-2); font-size: .875rem; }
 .none-n { margin-left: auto; color: var(--text-2); font-variant-numeric: tabular-nums; }
 .day-none .timetable { margin-bottom: .5rem; }
 
@@ -179,13 +183,13 @@ summary { cursor: pointer; }
 .prose li { margin: .25rem 0; }
 .nw { white-space: nowrap; }
 .g-title { font-size: 1rem; margin: 1.25rem 0 .5rem; }
-.g-cards { display: grid; gap: .5rem; }
+.g-cards { display: grid; grid-template-columns: minmax(0, 1fr); gap: .5rem; }
 .g-card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: .75rem 1rem; }
 .g-card h4 { margin: 0 0 .25rem; font-size: 1rem; display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .5rem; }
 .g-card dl { margin: 0; }
-.g-card dl div { display: flex; justify-content: space-between; gap: 1rem; padding: .25rem 0; border-top: 1px solid var(--line); font-size: .9375rem; }
+.g-card dl div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1rem; padding: .25rem 0; border-top: 1px solid var(--line); font-size: .9375rem; }
 .g-card dt { color: var(--text-2); }
-.g-card dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.g-card dd { margin: 0 0 0 auto; font-weight: 600; font-variant-numeric: tabular-nums; }
 .table-wrap { display: none; margin: .5rem 0 1rem; }
 table { border-collapse: collapse; width: 100%; font-size: .9375rem; background: var(--surface); }
 caption { text-align: left; font-weight: 700; padding: .5rem 0; }
@@ -210,13 +214,30 @@ footer.site .disclaimer { color: var(--text); }
   .page-index nav { border-bottom: 0; }
   .page-about header.site, .page-about main, .page-about footer.site { max-width: 52rem; }
   .layout { display: grid; grid-template-columns: 24rem minmax(0, 1fr); gap: 2.5rem; align-items: start; }
-  /* --side-h 는 app.js 가 넣음. 왼쪽 단이 화면보다 길면 아래쪽(달력)이 보이는 위치에 붙음 */
-  .side { position: sticky; top: min(1rem, calc(100vh - var(--side-h, 0px) - 1rem)); }
+  /* 자바스크립트가 꺼져 있으면: 왼쪽 단은 화면 높이를 넘지 않고, 넘치는 만큼은 단 안에서 스크롤 */
+  .side { position: sticky; top: 1rem; max-height: calc(100vh - 2rem); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; padding: 4px; margin: -4px; }
+  /* 켜져 있으면(<html class="js">): 단 안 스크롤 없이 페이지와 함께 내려가다가 단의 아래 끝이 화면 아래에 닿으면 멈춤. --side-h 는 app.js 가 넣음 */
+  .js .side { max-height: none; overflow: visible; padding: 0; margin: 0; top: min(1rem, calc(100vh - var(--side-h, 0px) - 1rem)); }
+  .to-cal { display: none; }
   .days { margin-top: 0; }
   .days > h2 { margin-top: .25rem; }
   .cal-cell { min-height: 2.5rem; }
 }
+/* 강제 색상(Windows 고대비): 배경 채움이 지워지므로 테두리와 시스템 색으로 구분 */
+@media (forced-colors: active) {
+  .band-track { border: 1px solid GrayText; }
+  .seg { border: 2px solid CanvasText; }
+  .mark-now { background: CanvasText; border-left: 2px solid CanvasText; outline-color: Canvas; }
+  .now-label { background: CanvasText; color: Canvas; forced-color-adjust: none; }
+  .meter i { background: CanvasText; forced-color-adjust: none; }
+  .cal-cell, .lg { border-color: Canvas; }
+  .c-vhigh.cal-cell, .c-vhigh.lg { border: 4px solid CanvasText; }
+  .c-high.cal-cell, .c-high.lg { border: 2px solid CanvasText; }
+  .cal-cell.is-past { border: 2px solid Canvas; }
+  .c-low .mk { background: CanvasText; forced-color-adjust: none; }
+  .no-time { border: 1px solid GrayText; }
+}
 @media print {
-  .side { position: static; }
+  .side { position: static; max-height: none; overflow: visible; }
   details > *:not(summary) { display: block; }
 }

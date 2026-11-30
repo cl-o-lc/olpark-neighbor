@@ -84,9 +84,15 @@
     setText(".hero-ref", a("ref-start") ? a("ref-venue") + " · " + a("ref-start") + " 시작" : "");
     var conf = hero.querySelector(".hero-conf");
     if (a("conf")) {
-      conf.innerHTML = '<ul class="conf"><li><span class="meter" aria-hidden="true"><i></i></span><span></span></li></ul>';
-      conf.querySelector("i").style.width = a("conf-rate") + "%";
-      conf.querySelector("li > span:last-child").textContent = a("conf");
+      var li = '<li><span class="meter" aria-hidden="true"><i></i></span><span></span></li>';
+      conf.innerHTML = '<ul class="conf">' + li + (a("conf2") ? li : "") + "</ul>";
+      var rows = conf.querySelectorAll("li");
+      rows[0].querySelector("i").style.width = a("conf-rate") + "%";
+      rows[0].lastChild.textContent = a("conf");
+      if (rows[1]) {
+        rows[1].querySelector("i").style.width = a("conf2-rate") + "%";
+        rows[1].lastChild.textContent = a("conf2");
+      }
     } else {
       conf.innerHTML = "";
     }
@@ -104,6 +110,11 @@
   function drawNow(t, today) {
     var old = document.querySelectorAll(".mark-now, .band-now"), i;
     for (i = 0; i < old.length; i++) old[i].parentNode.removeChild(old[i]);
+    var labeled = document.querySelectorAll(".band[data-label]");
+    for (i = 0; i < labeled.length; i++) {
+      labeled[i].setAttribute("aria-label", labeled[i].getAttribute("data-label"));
+      labeled[i].removeAttribute("data-label");
+    }
     var bands = [];
     var card = document.getElementById("d-" + today);
     if (card && card.querySelector(".band")) bands.push(card.querySelector(".band"));
@@ -127,9 +138,13 @@
       label.textContent = "지금 " + hh;
       row.appendChild(label);
       bands[i].appendChild(row);
+      var base = bands[i].getAttribute("aria-label") || "";
+      bands[i].setAttribute("data-label", base);
+      bands[i].setAttribute("aria-label", base + ", 지금 " + hh);
     }
   }
 
+  // 넓은 화면: 왼쪽 단이 화면보다 길면 단의 아래 끝이 화면 아래에 닿는 위치에서 멈추게 높이를 알려 줌 (style.css 의 .js .side)
   function sideHeight() {
     var side = document.querySelector(".side");
     if (side) document.documentElement.style.setProperty("--side-h", side.offsetHeight + "px");
